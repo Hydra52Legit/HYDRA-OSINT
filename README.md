@@ -1,6 +1,20 @@
-## MASTER OSINT - An Advanced Open Source Intelligence Toolkit
+## HYDRA OSINT Toolkit
 
-Master OSINT is a comprehensive, beginner-friendly Python toolkit designed for open source intelligence investigations. The tool supports multiple investigative methods including image geolocation, social media profiling, email breach and verification checkup, domain lookup, metadata extraction, Google dorking, Wayback Machine querying, IP geolocation with blacklist checks, reverse image search, geospatial Intelligence and phone number validation.
+HYDRA is a modular OSINT Python package derived from the original Master OSINT toolkit. It uses a cleaner architecture with reusable API clients, a compact CLI, and support for modern OSINT data sources.
+
+The package supports:
+ - image geolocation
+ - social media profiling
+ - email breach checks and verification
+ - domain research and subdomain enumeration
+ - metadata extraction
+ - Google Dorking
+ - Wayback Machine lookups
+ - IP geolocation and abuse blacklist checks
+ - website metadata scraping and entity extraction
+ - reverse image search
+ - geospatial intelligence
+ - phone number validation
 
 
 
@@ -185,27 +199,111 @@ You will see a menu with 14 OSINT modules plus an exit option. Enter the number 
 
 
 
+# Installation & Usage
+
+Clone the repository and install dependencies:
+
+    git clone https://github.com/techenthusiast167/Master-OSINT-Toolkit-.git
+    cd Master-OSINT-Toolkit-
+    python3 -m venv venv
+    source venv/bin/activate  # On Windows: venv\Scripts\activate
+    pip install -r requirements.txt
+
+Then run the CLI:
+
+    python Master_osint.py
+
+Or install as a package:
+
+    pip install -e .
+    python -m hydra
+
 # API Keys Setup
 
+Some modules require API keys for full functionality. Set these environment variables before running:
 
-**Some modules require API keys for full functionality**:
+    export HYDRA_HIBP_API_KEY="your_key"
+    export HYDRA_HUNTER_IO_API_KEY="your_key"
+    export HYDRA_ABUSEIPDB_API_KEY="your_key"
+    export HYDRA_IPINFO_API_KEY="your_key"  # optional
 
-- **HaveIBeenPwned API key**: needed for email breach checks.
-- Sign up at https://haveibeenpwned.com/API/Key and set your key in the script.
+**Registration links:**
 
- - **Hunter.io API key**: needed for email verification.
- - Register at https://hunter.io and update the key in the script.
+- **HaveIBeenPwned**: https://haveibeenpwned.com/API/Key — breach checks
+- **Hunter.io**: https://hunter.io/api — email verification
+- **AbuseIPDB**: https://www.abuseipdb.com/api — IP blacklist reports
+- **IPInfo**: https://ipinfo.io/account/home — geolocation data
 
-- **AbuseIPDB API key**: for IP blacklist checks.
-- Register at https://www.abuseipdb.com/api and update accordingly.
+**Security Note**: Never hardcode API keys in code. Use environment variables or `.env` files (add to `.gitignore`).
+
+# Актуальные OSINT API и инструменты
+
+Используйте эти актуальные API для современных OSINT-исследований:
+
+## Email & Breach Data
+
+- **HaveIBeenPwned API**: https://haveibeenpwned.com/API — Проверка утечек данных и скомпрометированных аккаунтов
+- **Hunter.io**: https://hunter.io/api — Поиск и верификация рабочих email-адресов
+- **ReverseContact**: https://www.reversecontact.com/ — Обратный поиск контактов
+- **Epieos**: https://epieos.com/ — Email OSINT инструмент
+
+## IP & Network Intelligence
+
+- **AbuseIPDB**: https://www.abuseipdb.com/api — Проверка репутации IP-адресов
+- **IPInfo**: https://ipinfo.io/developers — Геолокация и метаданные IP
+- **MaxMind GeoIP2**: https://www.maxmind.com/en/geoip2-databases — Коммерческая база геолокации
+- **Shodan**: https://www.shodan.io/api — Поиск устройств подключённых к интернету
+
+## Domain & DNS
+
+- **crt.sh**: https://crt.sh/ — Поиск сертификатов и поддоменов
+- **WHOIS databases**: https://www.whois.com/whois/ — Информация о регистрации доменов
+- **DNSdumpster**: https://dnsdumpster.com/ — Рекогносцировка DNS
+
+## Web Archives
+
+- **Wayback Machine CDX API**: https://archive.org/help/wayback_api.php — Архивные снимки сайтов
+- **Common Crawl**: https://commoncrawl.org/ — Веб-архив в масштабе Интернета
+
+## Content & Paste Sites
+
+- **Pastebin API**: https://pastebin.com/api — Поиск утечек и паст-контента
+- **GitHub**: https://api.github.com — Поиск в исходном коде и конфигурациях
+- **Google Dorking**: https://support.google.com/websearch/answer/134479 — Продвинутый поиск
+
+## Geospatial & Maps
+
+- **Google Maps API**: https://developers.google.com/maps — Картографические данные
+- **OpenStreetMap Nominatim**: https://wiki.openstreetmap.org/wiki/Nominatim — Геокодирование и поиск мест
+- **Google Earth/Satellite**: https://earth.google.com/ — Спутниковые снимки
+
+## Media & Image Search
+
+- **TinEye**: https://tineye.com/ — Обратный поиск изображений
+- **Google Reverse Image Search**: https://images.google.com/ — Google поиск по изображению
+- **Yandex Images**: https://yandex.com/images/ — Яндекс поиск по картинкам
+- **SauceNAO**: https://saucenao.com/ — Поиск источников изображений
+
+## Phone & Telecom
+
+- **NumVerify**: https://numverify.com/ — Валидация телефонных номеров
+- **NeustarLivestream**: https://www.nustarlivestream.com/ — Поиск по номерам
+
+## Social Media
+
+- **Sherlock**: https://github.com/sherlock-project/sherlock — Поиск пользователя по username
+- **WhatsMyName**: https://whatsmyname.app/ — Поиск профилей по username
+- **Social Bearing**: https://socialbearing.com/ — Twitter OSINT
+- **Tweetdeck**: https://tweetdeck.com/ — Twitter мониторинг
+
+## Specialized Tools
+
+- **ExifTool**: https://exiftool.org/ — Извлечение метаданных из файлов
+- **Maltego**: https://www.maltego.com/ — Платформа для OSINT и трансформаций
+- **Spiderfoot**: https://www.spiderfoot.net/ — Автоматизированная реконносцировка
+- **OSINT Framework**: https://osintframework.com/ — Навигационный справочник инструментов
 
 
-Update the placeholder API key variables in master_osint.py with your keys to unlock full features.
-
-
-**Security Note**: Never hardcode API keys in public repositories. Use environment variables or config files instead.
-
-# Ethical Considerations
 
 Use this tool responsibly for legal and educational research only.
 Obtain consent before investigating third-party data.

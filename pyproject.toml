@@ -1,0 +1,25 @@
+[project]
+name = "hydra-osint"
+version = "0.1.0"
+description = "HYDRA OSINT toolkit: modular Python package for open-source intelligence investigations."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "requests>=2.28",
+  "beautifulsoup4>=4.12",
+  "tldextract>=3.4",
+  "python-whois>=0.9",
+  "dnspython>=2.4",
+  "phonenumbers>=8.14",
+  "waybackpy>=3.0",
+  "exifread>=3.0",
+  "spacy>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/techenthusiast167/Master-OSINT-Toolkit-"
+Repository = "https://github.com/techenthusiast167/Master-OSINT-Toolkit-"
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
